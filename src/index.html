@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CineVerse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------- GLOBAL ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  height: 100vh;
+  background: linear-gradient(
+      rgba(0,0,0,0.75),
+      rgba(0,0,0,0.95)
+    ),
+    url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  letter-spacing: 4px;
+  color: #ff003c;
+}
+
+.hero-content p {
+  max-width: 500px;
+  margin: 20px 0;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.hero-content button {
+  padding: 14px 36px;
+  border: none;
+  border-radius: 30px;
+  background: #ff003c;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-content button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #ff003c;
+}
+
+/* ---------- SECTION ---------- */
+.section {
+  padding: 80px 8%;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.section h2::after {
+  content: '';
+  width: 80px;
+  height: 4px;
+  background: #ff003c;
+  display: block;
+  margin-top: 10px;
+}
+
+/* ---------- MOVIE GRID ---------- */
+.movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #111;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content h3 {
+  margin-bottom: 5px;
+}
+
+.card-content span {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 30px rgba(255,0,60,0.4);
+}
+
+/* ---------- MODAL ---------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-content {
+  background: #000;
+  width: 90%;
+  max-width: 800px;
+  border-radius: 20px;
+  overflow: hidden;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal iframe {
+  width: 100%;
+  height: 450px;
+  border: none;
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #777;
+  background: #050505;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.8rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>CINEVERSE</h1>
+    <p>An aesthetic cinematic experience. Dive into worlds of action, mystery, and emotion.</p>
+    <button onclick="openTrailer()">Watch Trailer</button>
+  </div>
+</section>
+
+<!-- MOVIES -->
+<section class="section">
+  <h2>Now Showing</h2>
+  <div class="movies">
+    <div class="card" onclick="openTrailer()">
+      <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c">
+      <div class="card-content">
+        <h3>Dark Horizon</h3>
+        <span>Action • Sci-Fi</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="openTrailer()">
+      <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1">
+      <div class="card-content">
+        <h3>Last Signal</h3>
+        <span>Thriller • Mystery</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="openTrailer()">
+      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba">
+      <div class="card-content">
+        <h3>Neon City</h3>
+        <span>Cyberpunk • Drama</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="trailerModal">
+  <span class="close" onclick="closeTrailer()">&times;</span>
+  <div class="modal-content">
+    <iframe id="trailerFrame"
+      src="https://www.youtube.com/embed/YoHD9XEInc0"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 CineVerse — Designed with 🎬 & ❤️
+</footer>
+
+<script>
+function openTrailer() {
+  document.getElementById("trailerModal").style.display = "flex";
+}
+
+function closeTrailer() {
+  const modal = document.getElementById("trailerModal");
+  modal.style.display = "none";
+
+  // stop video
+  const iframe = document.getElementById("trailerFrame");
+  iframe.src = iframe.src;
+}
+
+// Close modal on outside click
+window.onclick = function(e) {
+  const modal = document.getElementById("trailerModal");
+  if (e.target === modal) {
+    closeTrailer();
+  }
+}
+</script>
+
+</body>
+</html>
